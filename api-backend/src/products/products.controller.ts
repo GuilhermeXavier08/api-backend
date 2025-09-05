@@ -1,6 +1,8 @@
 // src/products/products.controller.ts
 import { Controller, Get, Post, Put, Delete, Param, Body, NotFoundException } from '@nestjs/common';
-import { ProductsService } from './products.service'; // Importar o service
+import { ProductsService } from './products.service';
+import { CreateProductDto } from './dto/create-product.dto'; // Importar DTO
+import { UpdateProductDto } from './dto/update-product.dto'; // Importar DTO
 
 @Controller('products')
 export class ProductsController {
@@ -22,12 +24,12 @@ export class ProductsController {
   }
 
   @Post()
-  create(@Body() createProductDto: any): any {
+  create(@Body() createProductDto: CreateProductDto): CreateProductDto {
     return this.productsService.create(createProductDto);
   }
 
   @Put(':id')
-  update(@Param('id') id: string, @Body() updateProductDto: any): any {
+  update(@Param('id') id: string, @Body() updateProductDto: UpdateProductDto): UpdateProductDto {
     const product = this.productsService.update(parseInt(id, 10), updateProductDto);
     if (!product) {
         throw new NotFoundException(`Produto com ID ${id} não encontrado para atualizar.`);
